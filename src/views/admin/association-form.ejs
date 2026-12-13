@@ -1,0 +1,33 @@
+<% layout('layouts/admin') %>
+<%
+  const isEdit = !!locals.association;
+  const a = locals.association || locals.values || {};
+  locals.title = isEdit ? 'Modifier l\'association' : 'Nouvelle association';
+%>
+
+<h1 class="text-2xl font-semibold mb-6"><%= locals.title %></h1>
+
+<form action="<%= isEdit ? '/admin/associations/' + association._id + '?_method=PUT' : '/admin/associations' %>"
+      method="POST" class="card p-6 max-w-2xl space-y-4">
+  <div>
+    <label for="name" class="label">Nom</label>
+    <input id="name" name="name" type="text" required class="input" value="<%= a.name || '' %>">
+  </div>
+  <div>
+    <label for="description" class="label">Description</label>
+    <textarea id="description" name="description" rows="5" required class="input"><%= a.description || '' %></textarea>
+  </div>
+  <div>
+    <label for="contact" class="label">Contact (email ou téléphone)</label>
+    <input id="contact" name="contact" type="text" class="input" value="<%= a.contact || '' %>">
+  </div>
+  <div>
+    <label for="logo" class="label">Logo (adresse de l'image)</label>
+    <input id="logo" name="logo" type="url" class="input" placeholder="https://..." value="<%= a.logo || '' %>">
+  </div>
+
+  <div class="flex gap-3 pt-2">
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a href="/admin/associations" class="btn btn-secondary">Annuler</a>
+  </div>
+</form>
