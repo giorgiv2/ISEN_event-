@@ -1,0 +1,17 @@
+<%# Variable attendue : event (avec event.association populée et event.remainingSeats) %>
+<%
+  const full = event.remainingSeats <= 0;
+  const date = new Date(event.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+%>
+<a href="/events/<%= event._id %>" class="card block p-5 hover:border-indigo-300 hover:shadow-sm transition">
+  <div class="flex items-center justify-between text-xs text-slate-500">
+    <time datetime="<%= new Date(event.date).toISOString() %>"><%= date %></time>
+    <% if (event.category) { %><span class="badge badge-indigo"><%= event.category %></span><% } %>
+  </div>
+  <h3 class="mt-3 font-semibold text-slate-900"><%= event.title %></h3>
+  <% if (event.association) { %><p class="text-sm text-slate-500"><%= event.association.name %></p><% } %>
+  <p class="mt-3 text-sm text-slate-600"><%= event.location %></p>
+  <p class="mt-3 text-sm font-medium <%= full ? 'text-red-600' : 'text-green-700' %>">
+    <%= full ? 'Complet' : event.remainingSeats + ' place(s) restante(s)' %>
+  </p>
+</a>

@@ -1,0 +1,32 @@
+<%
+  const u = locals.user;
+  const link = 'text-sm text-slate-600 hover:text-indigo-600';
+%>
+<header class="bg-white border-b border-slate-200">
+  <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between" aria-label="Navigation principale">
+    <a href="/" class="text-lg font-semibold text-indigo-600">Vie associative</a>
+
+    <button id="menu-toggle" type="button" class="btn btn-secondary md:hidden" aria-expanded="false" aria-controls="menu">Menu</button>
+
+    <ul id="menu" class="hidden flex-col gap-3 w-full pt-3 md:pt-0 md:w-auto md:flex md:flex-row md:items-center md:gap-6">
+      <li><a href="/associations" class="<%= link %>">Associations</a></li>
+      <li><a href="/events" class="<%= link %>">Événements</a></li>
+
+      <% if (!u) { %>
+        <li><a href="/login" class="<%= link %>">Connexion</a></li>
+        <li><a href="/register" class="btn btn-primary">Inscription</a></li>
+      <% } else { %>
+        <li><a href="/my-registrations" class="<%= link %>">Mes inscriptions</a></li>
+        <% if (u.role === 'manager' || u.role === 'admin') { %>
+          <li><a href="/admin" class="<%= link %>">Back-office</a></li>
+        <% } %>
+        <li class="text-sm text-slate-500">Bonjour <%= u.firstName %></li>
+        <li>
+          <form action="/logout" method="POST">
+            <button type="submit" class="<%= link %>">Déconnexion</button>
+          </form>
+        </li>
+      <% } %>
+    </ul>
+  </nav>
+</header>

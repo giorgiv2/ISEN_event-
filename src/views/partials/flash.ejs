@@ -1,0 +1,16 @@
+<%# Messages : "success" (texte) et "errors" (liste de textes ou d'objets { message }) %>
+<% if (locals.success) { %>
+  <div role="status" class="mb-6 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+    <%= success %>
+  </div>
+<% } %>
+
+<% if (locals.errors && errors.length) { %>
+  <div role="alert" class="mb-6 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+    <ul class="list-disc pl-5 space-y-1">
+      <% errors.forEach((err) => { %>
+        <li><%= typeof err === 'string' ? err : err.message %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>

@@ -1,0 +1,14 @@
+<%# Variable attendue : pagination = { page, totalPages, baseQuery } (baseQuery : ex. "q=soirée&category=sport", peut être vide) %>
+<% if (locals.pagination && pagination.totalPages > 1) {
+     const q = pagination.baseQuery ? pagination.baseQuery + '&' : '';
+%>
+  <nav class="mt-8 flex items-center justify-center gap-4 text-sm" aria-label="Pagination">
+    <% if (pagination.page > 1) { %>
+      <a href="?<%= q %>page=<%= pagination.page - 1 %>" class="btn btn-secondary">Précédent</a>
+    <% } %>
+    <span class="text-slate-600">Page <%= pagination.page %> sur <%= pagination.totalPages %></span>
+    <% if (pagination.page < pagination.totalPages) { %>
+      <a href="?<%= q %>page=<%= pagination.page + 1 %>" class="btn btn-secondary">Suivant</a>
+    <% } %>
+  </nav>
+<% } %>
