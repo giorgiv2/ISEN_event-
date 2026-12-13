@@ -1,0 +1,46 @@
+<% layout('layouts/admin') %>
+<% locals.title = 'Événements' %>
+
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-semibold">Événements</h1>
+  <a href="/admin/events/new" class="btn btn-primary">Nouvel événement</a>
+</div>
+
+<div class="card overflow-x-auto">
+  <table class="table">
+    <thead>
+      <tr><th>Titre</th><th>Date</th><th>Association</th><th>Inscrits</th><th>Statut</th><th class="text-right">Actions</th></tr>
+    </thead>
+    <tbody>
+      <% if (events && events.length) { %>
+        <% events.forEach((e) => { %>
+          <tr>
+            <td class="font-medium"><%= e.title %></td>
+            <td class="text-slate-600"><%= new Date(e.date).toLocaleDateString('fr-FR') %></td>
+            <td class="text-slate-600"><%= e.association ? e.association.name : '—' %></td>
+            <td><%= e.capacity - e.remainingSeats %> / <%= e.capacity %></td>
+            <td>
+              <span class="badge <%= e.published ? 'badge-green' : 'badge-gray' %>"><%= e.published ? 'Publié' : 'Brouillon' %></span>
+            </td>
+            <td>
+              <div class="flex flex-wrap justify-end gap-2">
+                <a href="/admin/events/<%= e._id %>/registrations" class="btn btn-secondary">Inscrits</a>
+                <a href="/admin/events/<%= e._id %>/edit" class="btn btn-secondary">Modifier</a>
+                <form action="/admin/events/<%= e._id %>/publish" method="POST">
+                  <button type="submit" class="btn btn-secondary"><%= e.published ? 'Dépublier' : 'Publier' %></button>
+                </form>
+                <form action="/admin/events/<%= e._id %>?_method=DELETE" method="POST"
+                      data-confirm="Supprimer définitivement « <%= e.title %> » ?">
+                  <button type="submit" class="btn btn-danger">Supprimer</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+        <tr><td colspan="6" class="text-slate-500">Aucun événement.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/pagination') %>

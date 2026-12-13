@@ -1,0 +1,30 @@
+<% layout('layouts/admin') %>
+<% locals.title = 'Tableau de bord' %>
+<% const isAdmin = locals.user && user.role === 'admin'; %>
+
+<h1 class="text-2xl font-semibold mb-1">Tableau de bord</h1>
+<p class="text-slate-500 mb-6">
+  <%= isAdmin ? 'Vue d\'ensemble de toute la plateforme.' : 'Vue d\'ensemble de votre association.' %>
+</p>
+
+<div class="grid gap-4 sm:grid-cols-3">
+  <div class="card p-5">
+    <p class="text-sm text-slate-500">Associations</p>
+    <p class="mt-1 text-3xl font-semibold"><%= stats.associations %></p>
+  </div>
+  <div class="card p-5">
+    <p class="text-sm text-slate-500">Événements</p>
+    <p class="mt-1 text-3xl font-semibold"><%= stats.events %></p>
+  </div>
+  <div class="card p-5">
+    <p class="text-sm text-slate-500">Inscriptions</p>
+    <p class="mt-1 text-3xl font-semibold"><%= stats.registrations %></p>
+  </div>
+</div>
+
+<div class="mt-8 flex flex-wrap gap-3">
+  <a href="/admin/events/new" class="btn btn-primary">Créer un événement</a>
+  <% if (isAdmin) { %>
+    <a href="/admin/associations/new" class="btn btn-secondary">Créer une association</a>
+  <% } %>
+</div>

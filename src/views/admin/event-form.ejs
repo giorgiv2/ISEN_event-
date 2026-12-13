@@ -1,0 +1,64 @@
+<% layout('layouts/admin') %>
+<%
+  const isEdit = !!locals.event;
+  const ev = locals.event || locals.values || {};
+  const dateValue = ev.date ? new Date(ev.date).toISOString().slice(0, 16) : '';
+  const currentAssoc = ev.association && ev.association._id ? ev.association._id : ev.association;
+  locals.title = isEdit ? 'Modifier l\'événement' : 'Nouvel événement';
+%>
+
+<h1 class="text-2xl font-semibold mb-6"><%= locals.title %></h1>
+
+<form action="<%= isEdit ? '/admin/events/' + event._id + '?_method=PUT' : '/admin/events' %>"
+      method="POST" class="card p-6 max-w-2xl space-y-4">
+  <div>
+    <label for="title" class="label">Titre</label>
+    <input id="title" name="title" type="text" required class="input" value="<%= ev.title || '' %>">
+  </div>
+  <div>
+    <label for="description" class="label">Description</label>
+    <textarea id="description" name="description" rows="5" required class="input"><%= ev.description || '' %></textarea>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="date" class="label">Date et heure</label>
+      <input id="date" name="date" type="datetime-local" required class="input" value="<%= dateValue %>">
+    </div>
+    <div>
+      <label for="location" class="label">Lieu</label>
+      <input id="location" name="location" type="text" required class="input" value="<%= ev.location || '' %>">
+    </div>
+    <div>
+      <label for="capacity" class="label">Capacité (places)</label>
+      <input id="capacity" name="capacity" type="number" min="1" required class="input" value="<%= ev.capacity || '' %>">
+    </div>
+    <div>
+      <label for="category" class="label">Catégorie</label>
+      <select id="category" name="category" class="input">
+        <% (locals.categories || []).forEach((c) => { %>
+          <option value="<%= c %>" <%= ev.category === c ? 'selected' : '' %>><%= c %></option>
+        <% }) %>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="association" class="label">Association organisatrice</label>
+    <select id="association" name="association" required class="input">
+      <% (locals.associations || []).forEach((a) => { %>
+        <option value="<%= a._id %>" <%= String(currentAssoc) === String(a._id) ? 'selected' : '' %>><%= a.name %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <input id="published" name="published" type="checkbox" value="true" <%= ev.published ? 'checked' : '' %>>
+    <label for="published" class="text-sm text-slate-700">Publier cet événement (visible sur le site)</label>
+  </div>
+
+  <div class="flex gap-3 pt-2">
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a href="/admin/events" class="btn btn-secondary">Annuler</a>
+  </div>
+</form>

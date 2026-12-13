@@ -1,0 +1,42 @@
+<% layout('layouts/admin') %>
+<% locals.title = 'Associations' %>
+<% const isAdmin = locals.user && user.role === 'admin'; %>
+
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-semibold">Associations</h1>
+  <% if (isAdmin) { %><a href="/admin/associations/new" class="btn btn-primary">Nouvelle association</a><% } %>
+</div>
+
+<div class="card overflow-x-auto">
+  <table class="table">
+    <thead>
+      <tr><th>Nom</th><th>Contact</th><th>Statut</th><th class="text-right">Actions</th></tr>
+    </thead>
+    <tbody>
+      <% if (associations && associations.length) { %>
+        <% associations.forEach((a) => { %>
+          <tr>
+            <td class="font-medium"><%= a.name %></td>
+            <td class="text-slate-600"><%= a.contact || '—' %></td>
+            <td>
+              <span class="badge <%= a.active ? 'badge-green' : 'badge-gray' %>"><%= a.active ? 'Active' : 'Désactivée' %></span>
+            </td>
+            <td>
+              <div class="flex flex-wrap justify-end gap-2">
+                <a href="/admin/associations/<%= a._id %>/edit" class="btn btn-secondary">Modifier</a>
+                <% if (isAdmin) { %>
+                  <form action="/admin/associations/<%= a._id %>/toggle" method="POST"
+                        data-confirm="<%= a.active ? 'Désactiver' : 'Activer' %> cette association ?">
+                    <button type="submit" class="btn btn-secondary"><%= a.active ? 'Désactiver' : 'Activer' %></button>
+                  </form>
+                <% } %>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+        <tr><td colspan="4" class="text-slate-500">Aucune association.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
