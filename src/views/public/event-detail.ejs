@@ -1,0 +1,55 @@
+<% layout('layouts/public') %>
+<% locals.title = event.title %>
+<%
+  const full = event.remainingSeats <= 0;
+  const dateText = new Date(event.date).toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short' });
+%>
+
+<a href="/events" class="text-sm text-indigo-600 hover:underline">← Tous les événements</a>
+
+<div class="mt-4 grid gap-6 lg:grid-cols-3">
+
+  <!-- Description -->
+  <section class="card p-6 lg:col-span-2">
+    <% if (event.category) { %><span class="badge badge-indigo"><%= event.category %></span><% } %>
+    <h1 class="mt-2 text-2xl font-semibold"><%= event.title %></h1>
+    <% if (event.association) { %>
+      <p class="mt-1 text-sm text-slate-500">
+        Organisé par <a href="/associations/<%= event.association._id %>" class="text-indigo-600 hover:underline"><%= event.association.name %></a>
+      </p>
+    <% } %>
+    <p class="mt-6 text-slate-700 whitespace-pre-line"><%= event.description %></p>
+  </section>
+
+  <!-- Infos pratiques + inscription -->
+  <aside class="card p-6 h-fit space-y-4">
+    <dl class="space-y-3 text-sm">
+      <div><dt class="text-slate-500">Date</dt><dd class="font-medium"><%= dateText %></dd></div>
+      <div><dt class="text-slate-500">Lieu</dt><dd class="font-medium"><%= event.location %></dd></div>
+      <div>
+        <dt class="text-slate-500">Places</dt>
+        <dd class="font-medium <%= full ? 'text-red-600' : 'text-green-700' %>">
+          <%= full ? 'Complet' : event.remainingSeats + ' restante(s) sur ' + event.capacity %>
+        </dd>
+      </div>
+    </dl>
+
+    <% if (!locals.user) { %>
+      <a href="/login" class="btn btn-primary w-full">Se connecter pour s'inscrire</a>
+
+    <% } else if (locals.isRegistered) { %>
+      <p class="badge badge-green">Vous êtes inscrit(e)</p>
+      <form action="/events/<%= event._id %>/unregister" method="POST" data-confirm="Annuler votre inscription à cet événement ?">
+        <button type="submit" class="btn btn-danger w-full">Annuler mon inscription</button>
+      </form>
+
+    <% } else if (full) { %>
+      <button type="button" class="btn btn-primary w-full" disabled>Complet</button>
+
+    <% } else { %>
+      <form action="/events/<%= event._id %>/register" method="POST">
+        <button type="submit" class="btn btn-primary w-full">S'inscrire</button>
+      </form>
+    <% } %>
+  </aside>
+</div>

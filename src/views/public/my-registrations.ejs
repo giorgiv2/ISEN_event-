@@ -1,0 +1,28 @@
+<% layout('layouts/public') %>
+<% locals.title = 'Mes inscriptions' %>
+
+<h1 class="text-2xl font-semibold mb-6">Mes inscriptions</h1>
+
+<% if (registrations && registrations.length) { %>
+  <ul class="space-y-3">
+    <% registrations.forEach((reg) => { %>
+      <li class="card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <a href="/events/<%= reg.event._id %>" class="font-semibold text-slate-900 hover:text-indigo-600"><%= reg.event.title %></a>
+          <p class="text-sm text-slate-500">
+            <%= new Date(reg.event.date).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' }) %>
+            · <%= reg.event.location %>
+          </p>
+        </div>
+        <form action="/events/<%= reg.event._id %>/unregister" method="POST" data-confirm="Annuler votre inscription ?">
+          <button type="submit" class="btn btn-danger">Annuler</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+<% } else { %>
+  <p class="text-slate-500">
+    Vous n'êtes inscrit(e) à aucun événement.
+    <a href="/events" class="text-indigo-600 hover:underline">Parcourir les événements</a>
+  </p>
+<% } %>

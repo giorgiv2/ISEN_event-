@@ -1,0 +1,46 @@
+<% layout('layouts/public') %>
+<% locals.title = 'Événements' %>
+<% const f = locals.filters || {}; %>
+
+<h1 class="text-2xl font-semibold mb-6">Événements</h1>
+
+<!-- Recherche et filtres (méthode GET : les critères restent dans l'URL) -->
+<form action="/events" method="GET" class="card p-4 mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5 items-end">
+  <div class="lg:col-span-2">
+    <label for="q" class="label">Recherche</label>
+    <input id="q" name="q" type="search" class="input" placeholder="Mot-clé" value="<%= f.q || '' %>">
+  </div>
+  <div>
+    <label for="association" class="label">Association</label>
+    <select id="association" name="association" class="input" data-autosubmit>
+      <option value="">Toutes</option>
+      <% (locals.associations || []).forEach((a) => { %>
+        <option value="<%= a._id %>" <%= String(f.association) === String(a._id) ? 'selected' : '' %>><%= a.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div>
+    <label for="category" class="label">Catégorie</label>
+    <select id="category" name="category" class="input" data-autosubmit>
+      <option value="">Toutes</option>
+      <% (locals.categories || []).forEach((c) => { %>
+        <option value="<%= c %>" <%= f.category === c ? 'selected' : '' %>><%= c %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary flex-1">Rechercher</button>
+    <a href="/events" class="btn btn-secondary">Réinitialiser</a>
+  </div>
+</form>
+
+<% if (events && events.length) { %>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <% events.forEach((event) => { %>
+      <%- include('../partials/event-card', { event }) %>
+    <% }) %>
+  </div>
+  <%- include('../partials/pagination') %>
+<% } else { %>
+  <p class="text-slate-500">Aucun événement ne correspond à votre recherche.</p>
+<% } %>

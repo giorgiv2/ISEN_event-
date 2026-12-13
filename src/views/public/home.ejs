@@ -1,0 +1,45 @@
+<% layout('layouts/public') %>
+<% locals.title = 'Accueil' %>
+
+<section class="py-8 sm:py-12">
+  <h1 class="text-3xl sm:text-4xl font-bold text-slate-900">La vie associative de l'école</h1>
+  <p class="mt-3 max-w-2xl text-slate-600">
+    Découvrez les associations étudiantes, consultez les prochains événements et inscrivez-vous en quelques clics.
+  </p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a href="/events" class="btn btn-primary">Voir les événements</a>
+    <a href="/associations" class="btn btn-secondary">Voir les associations</a>
+  </div>
+</section>
+
+<section class="mt-8">
+  <div class="flex items-baseline justify-between mb-4">
+    <h2 class="text-xl font-semibold">Prochains événements</h2>
+    <a href="/events" class="text-sm text-indigo-600 hover:underline">Tout voir</a>
+  </div>
+  <% if (upcomingEvents && upcomingEvents.length) { %>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <% upcomingEvents.forEach((event) => { %>
+        <%- include('../partials/event-card', { event }) %>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="text-slate-500">Aucun événement à venir pour le moment.</p>
+  <% } %>
+</section>
+
+<section class="mt-12">
+  <div class="flex items-baseline justify-between mb-4">
+    <h2 class="text-xl font-semibold">Associations</h2>
+    <a href="/associations" class="text-sm text-indigo-600 hover:underline">Tout voir</a>
+  </div>
+  <% if (associations && associations.length) { %>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <% associations.forEach((association) => { %>
+        <%- include('../partials/association-card', { association }) %>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="text-slate-500">Aucune association active pour le moment.</p>
+  <% } %>
+</section>

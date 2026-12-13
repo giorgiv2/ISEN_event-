@@ -1,0 +1,15 @@
+<% layout('layouts/public') %>
+<% locals.title = 'Associations' %>
+
+<h1 class="text-2xl font-semibold mb-6">Associations</h1>
+
+<% if (associations && associations.length) { %>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <% associations.forEach((association) => { %>
+      <%- include('../partials/association-card', { association }) %>
+    <% }) %>
+  </div>
+  <%- include('../partials/pagination') %>
+<% } else { %>
+  <p class="text-slate-500">Aucune association active pour le moment.</p>
+<% } %>
