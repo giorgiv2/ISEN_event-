@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "./config/env"; // doit rester le premier import
 import app from "./app";
 import { connectDB } from "./config/db";
 
